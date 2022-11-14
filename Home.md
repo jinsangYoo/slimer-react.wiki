@@ -9,11 +9,7 @@
 
 ## SDK 내부에서 사용하는 패키지(dependencies)
 
-- "[@react-native-async-storage/async-storage](https://www.npmjs.com/package/@react-native-async-storage/async-storage)": "^1.17.5"
-- "[@react-native-community/netinfo](https://www.npmjs.com/package/@react-native-community/netinfo)": "^6.0.0",
-- "[axios](https://www.npmjs.com/package/axios)": "^0.21.1"
-- "[events](https://www.npmjs.com/package/events)": "^3.3.0"
-- "[react-native-device-info](https://www.npmjs.com/package/react-native-device-info)": "^8.1.7"
+- "[axios](https://www.npmjs.com/package/axios)": "^1.1.3"
 
 ## 방화벽 설정(필수)
 

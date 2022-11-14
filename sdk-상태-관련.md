@@ -16,7 +16,7 @@
 - SDK 초기화 직후 사용시에는 callback 기능이 포함된 [초기화 메서드](./API-초기화#configure)를 이용하세요.
   - SDK 초기화 중에 호출될 경우 SDK가 비활성화 상태로 확인될 수도 있습니다.
 
-```typescript
+```js
 ACS.isEnableSDK()
 ```
 
@@ -29,7 +29,7 @@ ACS.isEnableSDK()
   - SDK 초기화 중에 호출될 경우 SDK가 비활성화 상태의 상세정보로 확인될 수도 있습니다.
 - 고객센터 문의시 `SDK 상세정보 내용`과 `재현경로`를 첨부해주시면 원인분석에 도움이 됩니다.
 
-```typescript
+```js
 ACS.getSdkDetails()
 ```
 
@@ -38,7 +38,7 @@ ACS.getSdkDetails()
 - 호출시점에 SDK 활성화 상태를 `string` 타입으로 반환합니다.
   - 문자열내부에 json 포맷으로 작성됨
 
-```typescript
+```js
 ACS.getSdkVersion()
 ```
 
@@ -52,7 +52,7 @@ ACS.getSdkVersion()
 
 ### 메서드
 
-```typescript
+```js
 public static isEnableSDK(): boolean
 ```
 
@@ -62,7 +62,7 @@ public static isEnableSDK(): boolean
 
 ### 메서드
 
-```typescript
+```js
 public static getSdkDetails(): DetailOfSDK
 ```
 
@@ -72,6 +72,6 @@ public static getSdkDetails(): DetailOfSDK
 
 ### 메서드
 
-```typescript
+```js
 public static getSdkVersion(): string
 ```
