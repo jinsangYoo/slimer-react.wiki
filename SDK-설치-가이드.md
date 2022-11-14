@@ -58,7 +58,6 @@ import {
 
 - App.tsx 에서 `초기화`하기:
 - `YOUR_ACECOUNTER_GCODE` 는 [에이스카운터](https://www.acecounter.com)에서 **웹 서비스로 할당 받은 GCODE를** `string` 타입으로 입력하시면 됩니다.
-  - `Platform.OS` 에 따라 GCODE를 선택할 수 있도록 합니다.
 
 ```js
 const App = () => {
