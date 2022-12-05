@@ -10,5 +10,4 @@
   - [검색 관련](./검색-관련)
 - [배포 내역](./배포-내역)
 - [FAQ](./FAQ)
-- [WEB SDK](https://github.com/nhn/acecounter.sdk.web/wiki)
 - [open source license](./open-source-license)
