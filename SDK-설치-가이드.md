@@ -34,8 +34,6 @@ yarn add @jinsang/slimer-react
 
 ## SDK 의존성에 따른 함께 설치해야할 플러그인 목록
 
-- 아래와 같은 오류발생시 SDK 내부에서 사용중인 플러그인을 함께 설치 해주세요
-
 ```json
 "axios": "^1.1.3"
 ```
