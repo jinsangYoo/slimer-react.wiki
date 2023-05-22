@@ -25,7 +25,7 @@ import {
 } from '@jinsang/slimer-react'
 ```
 
-### root components에 **SDK 초기화 함수 삽입**
+### 루트 컴포넌트에 **SDK 초기화 함수 삽입**
 
 ````ts
 export default function App({ Component, pageProps }: AppProps) {
