@@ -27,7 +27,7 @@ import {
 
 ### 루트 컴포넌트에 **SDK 초기화 함수 삽입**
 
-````ts
+```ts
 export default function App({ Component, pageProps }: AppProps) {
   useEffect(() => {
     const _config = AceConfiguration.init('YOUR_ACECOUNTER_GCODE')
@@ -45,6 +45,7 @@ export default function App({ Component, pageProps }: AppProps) {
 
   return <Component {...pageProps} />
 }
+```
 
 ---
 
@@ -60,7 +61,7 @@ export default function App({ Component, pageProps }: AppProps) {
 ```js
 static configure(value: AceConfiguration, callback: (error?: Error, result?: ACEResponseToCaller) => void): void;
 static configure(value: AceConfiguration): Promise<ACEResponseToCaller>;
-````
+```
 
 ### 매개변수
 
