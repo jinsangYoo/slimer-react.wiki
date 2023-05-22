@@ -160,13 +160,13 @@ static configure(value: AceConfiguration): Promise<ACEResponseToCaller>;
   - 단말기가 인터넷 또는 외부 네트워크와 연결이 가능한 상태인지 확인 바랍니다.
   - 앱 재실행 바랍니다.
 
-| key      | value                | type   | remark              |
-| -------- | -------------------- | ------ | ------------------- |
-| taskHash | 1000                 | String | SDK debug를 위한 값 |
-| code     | 1005                 | int    | 결과코드            |
-| result   | fail                 | String | 결과 성공 여부      |
-| message  | 네트워크 실패 메세지 | String | 결과 메세지         |
-| apiName  | Policy               | String | api 명              |
+| key      | value                                        | type   | remark              |
+| -------- | -------------------------------------------- | ------ | ------------------- |
+| taskHash | 1000                                         | String | SDK debug를 위한 값 |
+| code     | 1005                                         | int    | 결과코드            |
+| result   | fail                                         | String | 결과 성공 여부      |
+| message  | 네트워크 실패 메세지, SDK init step one fail | String | 결과 메세지         |
+| apiName  | Policy                                       | String | api 명              |
 
 </details>
 
