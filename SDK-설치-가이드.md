@@ -69,12 +69,16 @@ module.exports = nextConfig
 - `GENERATE_SOURCEMAP=false` 명령어를 package.json 의 scripts 에 추가 합니다.
 
 ```json
+// linux, mac
 {
   "scripts": {
-    "start": "GENERATE_SOURCEMAP=false react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "start": "GENERATE_SOURCEMAP=false react-scripts start"
+  }
+}
+// windows
+{
+  "scripts": {
+    "start": "set \"GENERATE_SOURCEMAP=false\" && react-scripts start"
   }
 }
 ```
