@@ -6,7 +6,7 @@
 
 - reactjs 를 CSR(client-side rendering)로 사용하는 웹사이트 또는 reactjs with nextjs
 - **네트워크 연결 필수**(오프라인 사용 불가)
-  - SDK 초기화와 API 사용시 NHN DATA 서버와 통신합니다.
+  - SDK API 사용시 NHN DATA 서버와 통신합니다.
 - CJS(CommonJS), ESM(ECMAScript Modules) 모듈 시스템을 지원합니다.
 
 ## 네트워크 방화벽 설정(필수)
