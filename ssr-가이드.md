@@ -1,6 +1,6 @@
 # 구성
 
-- [SSR 가이드](./ssr-가이드#ssr-가이드)
+- [SSR 가이드](./ssr-가이드#ssrserver-side-rendering-가이드)
 
 ---
 
@@ -32,4 +32,35 @@ export default function App({ Component, pageProps }: AppProps) {
 
   return <Component {...pageProps} />
 }
+```
+
+```ts
+const Cart: FC = () => {
+  useEffect(() => {
+    const params = ACParams.init(ACParams.TYPE.EVENT, '제품 화면')
+    ACS.send(params)
+      .then((response) => {
+        if (response) {
+          console.log('response: ' + JSON.stringify(response))
+        }
+        console.log(`success sdk send ${params.name}`)
+      })
+      .catch((err) => {
+        if (err) {
+          console.log('err: ' + JSON.stringify(err))
+        }
+      })
+  }, [])
+
+  return (
+    <>
+      <Head>
+        <title>장바구니 화면</title>
+      </Head>
+      <div>...</div>
+    </>
+  )
+}
+
+export default Cart
 ```
