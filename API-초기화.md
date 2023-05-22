@@ -14,7 +14,7 @@
 ### App.tsx 또는 App root components에 **SDK 초기화 함수 삽입**
 
 ```js
-const App = () => {
+export default function App({ Component, pageProps }: AppProps) {
   useEffect(() => {
     const _config = AceConfiguration.init('YOUR_ACECOUNTER_GCODE')
     ACS.configure(_config)
@@ -25,9 +25,11 @@ const App = () => {
       })
       .catch((err) => {
         console.log('SDK Promise 초기화::in reject!!')
-        console.log('err: ' + JSON.stringify(err))
+        console.log(err)
       })
   }, [])
+
+  return <Component {...pageProps} />
 }
 ```
 

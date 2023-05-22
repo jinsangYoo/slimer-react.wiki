@@ -24,7 +24,8 @@ yarn add @jinsang/slimer-react
 ```json
  "dependencies": {
     ...(중략)...
-    "@jinsang/slimer-react": "^1.0.31",
+    "@jinsang/slimer-react": "^1.0.48",
+    ...(중략)...
   }
 ```
 
@@ -32,10 +33,51 @@ yarn add @jinsang/slimer-react
 
 ---
 
-## SDK 의존성에 따른 함께 설치해야할 플러그인 목록
+## src/index.js 설정 (React.js 환경에서)
+
+- 프로젝트 생성시 기본적으로 `src/index.js`는 아래와 같습니다.
+- `strict mode` 활성화로 인해 웹사이트 request시 클라이언트 사이드 코드가 **2번** 불려지는 경우가 있습니다.
+- `<React.StrictMode>` 를 제거하시면 정상적으로 **1회만 호출됩니다.**
+
+```js
+const root = ReactDOM.createRoot(document.getElementById('root'))
+root.render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+)
+```
+
+## next.config.js 설정 (Next.js 환경에서)
+
+- 프로젝트 생성시 기본적으로 `next.config.js`는 아래와 같습니다.
+- `strict mode` 활성화로 인해 웹사이트 request시 클라이언트 사이드 코드가 **2번** 불려지는 경우가 있습니다.
+- `reactStrictMode: false` 로 변경하시면 정상적으로 **1회만 호출됩니다.**
+
+```js
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  reactStrictMode: true,
+}
+
+module.exports = nextConfig
+```
+
+---
+
+## `Failed to parse source map from '...'  file: Error: ENOENT: no such file or directory, open '...'`
+
+- `GENERATE_SOURCEMAP=false` 명령어를 package.json 의 scripts 에 추가 합니다.
 
 ```json
-"axios": "^1.1.3"
+{
+  "scripts": {
+    "start": "GENERATE_SOURCEMAP=false react-scripts start",
+    "build": "react-scripts build",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject"
+  }
+}
 ```
 
 ---
@@ -58,7 +100,7 @@ import {
 - `YOUR_ACECOUNTER_GCODE` 는 [에이스카운터](https://www.acecounter.com)에서 **웹 서비스로 할당 받은 GCODE를** `string` 타입으로 입력하시면 됩니다.
 
 ```js
-const App = () => {
+export default function App({ Component, pageProps }: AppProps) {
   useEffect(() => {
     const _config = AceConfiguration.init('YOUR_ACECOUNTER_GCODE')
     ACS.configure(_config)
@@ -69,8 +111,10 @@ const App = () => {
       })
       .catch((err) => {
         console.log('SDK Promise 초기화::in reject!!')
-        console.log('err: ' + JSON.stringify(err))
+        console.log(err)
       })
   }, [])
+
+  return <Component {...pageProps} />
 }
 ```
