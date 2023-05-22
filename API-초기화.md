@@ -8,12 +8,26 @@
 
 # SDK 초기화 하기
 
-- App.tsx 에서 `초기화`하기:
+- **루트 컴포넌트**에서 `초기화`하기:
+  - React.js 의 경우 `src/App.tsx` 또는 `src/App.js`
+  - Next.js 의 경우 `pages/_app.tsx` 또는 `pages/_app.js`
 - `YOUR_ACECOUNTER_GCODE` 는 [에이스카운터](https://www.acecounter.com)에서 **웹 서비스로 할당 받은 GCODE를** `string` 타입으로 입력하시면 됩니다.
 
-### App.tsx 또는 App root components에 **SDK 초기화 함수 삽입**
-
 ```js
+import {
+  AceConfiguration,
+  ACParams,
+  ACS,
+  ACEResponseToCaller,
+  ACProduct,
+  ACEGender,
+  ACEMaritalStatus,
+} from '@jinsang/slimer-react'
+```
+
+### root components에 **SDK 초기화 함수 삽입**
+
+````ts
 export default function App({ Component, pageProps }: AppProps) {
   useEffect(() => {
     const _config = AceConfiguration.init('YOUR_ACECOUNTER_GCODE')
@@ -31,7 +45,6 @@ export default function App({ Component, pageProps }: AppProps) {
 
   return <Component {...pageProps} />
 }
-```
 
 ---
 
@@ -47,7 +60,7 @@ export default function App({ Component, pageProps }: AppProps) {
 ```js
 static configure(value: AceConfiguration, callback: (error?: Error, result?: ACEResponseToCaller) => void): void;
 static configure(value: AceConfiguration): Promise<ACEResponseToCaller>;
-```
+````
 
 ### 매개변수
 

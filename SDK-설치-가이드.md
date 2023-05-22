@@ -1,7 +1,6 @@
 # 구성
 
 - [SDK 설치방법](./SDK-설치-가이드#sdk-설치방법)
-- [SDK 초기화 하기](./SDK-설치-가이드#sdk-초기화-하기)
 
 ---
 
@@ -77,46 +76,5 @@ module.exports = nextConfig
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   }
-}
-```
-
----
-
-## SDK 초기화 하기
-
-```js
-import {
-  AceConfiguration,
-  ACParams,
-  ACS,
-  ACEResponseToCaller,
-  ACProduct,
-  ACEGender,
-  ACEMaritalStatus,
-} from '@jinsang/slimer-react'
-```
-
-- **루트 컴포넌트**에서 `초기화`하기:
-  - React.js 의 경우 `src/App.tsx` 또는 `src/App.js`
-  - Next.js 의 경우 `pages/_app.tsx` 또는 `pages/_app.js`
-- `YOUR_ACECOUNTER_GCODE` 는 [에이스카운터](https://www.acecounter.com)에서 **웹 서비스로 할당 받은 GCODE를** `string` 타입으로 입력하시면 됩니다.
-
-```ts
-export default function App({ Component, pageProps }: AppProps) {
-  useEffect(() => {
-    const _config = AceConfiguration.init('YOUR_ACECOUNTER_GCODE')
-    ACS.configure(_config)
-      .then((response) => {
-        console.log('SDK Promise 초기화::in then!!')
-        console.log('response: ' + JSON.stringify(response))
-        console.log('ACS.getDetail(): ' + JSON.stringify(ACS.getDetail()))
-      })
-      .catch((err) => {
-        console.log('SDK Promise 초기화::in reject!!')
-        console.log(err)
-      })
-  }, [])
-
-  return <Component {...pageProps} />
 }
 ```
