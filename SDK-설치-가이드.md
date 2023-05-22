@@ -99,7 +99,7 @@ import {
 - App.tsx 에서 `초기화`하기:
 - `YOUR_ACECOUNTER_GCODE` 는 [에이스카운터](https://www.acecounter.com)에서 **웹 서비스로 할당 받은 GCODE를** `string` 타입으로 입력하시면 됩니다.
 
-```js
+```ts
 export default function App({ Component, pageProps }: AppProps) {
   useEffect(() => {
     const _config = AceConfiguration.init('YOUR_ACECOUNTER_GCODE')
