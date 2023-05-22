@@ -96,7 +96,9 @@ import {
 } from '@jinsang/slimer-react'
 ```
 
-- App.tsx 에서 `초기화`하기:
+- **루트 컴포넌트**에서 `초기화`하기:
+  - React.js 의 경우 `src/App.tsx` 또는 `src/App.js`
+  - Next.js 의 경우 `pages/_app.tsx` 또는 `pages/_app.js`
 - `YOUR_ACECOUNTER_GCODE` 는 [에이스카운터](https://www.acecounter.com)에서 **웹 서비스로 할당 받은 GCODE를** `string` 타입으로 입력하시면 됩니다.
 
 ```ts
