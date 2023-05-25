@@ -177,15 +177,12 @@ static configure(value: AceConfiguration): Promise<ACEResponseToCaller>;
 ```js
 ACS.configure(_config, (error?: object, innerResult?: ACEResponseToCaller) => {
   if (error) {
-    console.log('SDK CB 초기화::in error!!')
     console.log(`error: ${error}`)
     console.log('innerResult: ' + JSON.stringify(innerResult))
   } else if (innerResult) {
-    console.log('SDK CB 초기화::in innerResult!!')
     console.log('innerResult: ' + JSON.stringify(innerResult))
     console.log('ACS.getDetail(): ' + JSON.stringify(ACS.getDetail()))
   } else {
-    console.log('SDK CB 초기화::finally!!')
     console.log('error and innerResult is undefined.')
   }
 })
