@@ -4,7 +4,7 @@
 
 ## 사용 가능 환경
 
-- reactjs 를 CSR(client-side rendering)로 사용하는 웹사이트 또는 reactjs with nextjs
+- react.js 를 CSR(client-side rendering)로 사용하는 웹사이트 또는 reactjs with nextjs
 - **네트워크 연결 필수**(오프라인 사용 불가)
   - SDK API 사용시 NHN DATA 서버와 통신합니다.
 - CJS(CommonJS), ESM(ECMAScript Modules) 모듈 시스템을 지원합니다.

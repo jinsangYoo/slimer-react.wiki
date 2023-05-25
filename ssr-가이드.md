@@ -6,7 +6,7 @@
 
 ## SSR(server-side rendering) 가이드
 
-- 제공되는 SDK는 클라이언트 코드 기반으로 제작됐습니다.
+- 제공되는 SDK는 클라이언트 사이드(CSR, client-side rendering) 기반으로 제작됐습니다.
 - document 와 window 같은 브라우저 전용 API가 필요합니다.
 - `SSR 기반 환경의 웹사이트에서는 SDK 코드가 클라이언트에서 실행하도록 해야합니다.`
 
