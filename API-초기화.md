@@ -81,7 +81,7 @@ static configure(value: AceConfiguration): Promise<ACEResponseToCaller>;
 
 </summary>
 
-1. 정상적으로 ACE 서버와 통신 완료한 경우
+1. 정상적으로 ACE COUNTER 서버와 통신 완료한 경우
 
 | key      | value          | type   | remark                    |
 | -------- | -------------- | ------ | ------------------------- |
@@ -153,7 +153,7 @@ static configure(value: AceConfiguration): Promise<ACEResponseToCaller>;
 | result   | fail                          | String | 결과 성공 여부      |
 | message  | Not found policy information. | String | 결과 메세지         |
 
-5. ACE 서버와 통신시 네트워크 오류
+5. ACE COUNTER 서버와 통신시 네트워크 오류
 
 - 대처법
   - 초기화 과정에 인터넷이 안되는 경우 SDK는 비활성화 됩니다.
