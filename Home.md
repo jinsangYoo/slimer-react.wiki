@@ -1,5 +1,4 @@
-- ACE COUNTER 서버로 로그 전송을 목적으로 하는 SDK 입니다.
-- [npm](https://www.npmjs.com/) 에서 MIT 라이센스로 제공하는 패키지를 활용해 typescript 로 제작된 library 입니다.
+- NHN DATA 분석시스템으로 로그 전송을 목적으로 하는 library 입니다.
   - 이후 가이드에서는 library 를 SDK 로 통칭합니다.
 
 ## 사용 가능 환경
@@ -14,4 +13,3 @@
 - 다음 도메인에 대해 양방향 통신이 가능해야 합니다.
   - https://policy.acecounter.com
   - https://gmb.acecounter.com/mac
-  - https://cr.acecounter.com/Mobile
