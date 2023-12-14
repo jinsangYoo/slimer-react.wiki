@@ -80,8 +80,8 @@ init: (
 - platform: default 로 `ACONE` 입니다. (선택)
   - 에이스카운터 제품 이용을 의미합니다.
 - debug: default 로 `true` 입니다. (선택)
-  - `true` 일 경우, SDK API 를 사용하면서 debug 목적의 NHN DATA 에이스카운터 서버로 전송하는 URL 등의 로그를 메트로서버, logcat, xcode console 에 표시합니다.
-  - `false` 일 경우, SDK API 를 사용하면서 최소한의 로그를 메트로서버, logcat, xcode console 에 표시합니다.
+  - `true` 일 경우, SDK API 를 사용하면서 debug 목적의 NHN DATA 에이스카운터 서버로 전송하는 URL 등의 로그를 브라우져의 console 에 표시합니다.
+  - `false` 일 경우, SDK API 를 사용하면서 최소한의 로그를 브라우져의 console 에 표시합니다.
 - enablePrivacyPolicy: default 로 `false` 입니다. (선택)
   - `true` 일 경우, [로그인/회원가입/탈퇴](./로그인-관련) API 이용시 USER ID를 `undefined_member` 문구로 대체해 NHN DATA 에이스카운터 서버로 전송합니다.
   - `false` 일 경우, `ACParams` 객체의 `userId` 프로퍼티에 대입한 문자열을 NHN DATA 에이스카운터 서버로 전송합니다.
