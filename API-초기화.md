@@ -260,6 +260,21 @@ static configure(value: AceConfiguration): Promise<ACEResponseToCaller>;
 | message  | SDK init step one fail, 네트워크 실패 메세지 | String | 결과 메세지         |
 | apiName  | init, 기타 API 네트워크 실패                 | String | api 명              |
 
+8. SDK가 앞서 사용된 API의 처리중인 경우
+
+- 대처법
+  - 현재 SDK가 전송중이어서 새롭게 전달된 API 작업을 대기큐에 저장하고 순차 전송될 예정입니다.
+  - API 사용 정보를 대기큐에 저장하고 아직 성공과 실패를 알수 없기에 fail callback 호출합니다.
+  - 반복적으로 실패하는 경우 앱 재실행 바랍니다.
+
+| key      | value                              | type   | remark              |
+| -------- | ---------------------------------- | ------ | ------------------- |
+| taskHash | 1000:0409                          | String | SDK debug를 위한 값 |
+| code     | 1033                               | int    | 결과코드            |
+| result   | fail                               | String | 결과 성공 여부      |
+| message  | Too busy. It will send after done. | String | 결과 메세지         |
+| apiName  | API 구분값                         | String | api 명              |
+
 </details>
 
 </details>
