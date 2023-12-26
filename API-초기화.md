@@ -202,7 +202,20 @@ static configure(value: AceConfiguration): Promise<ACEResponseToCaller>;
 | result   | fail                    | String | 결과 성공 여부      |
 | message  | Can not request policy. | String | 결과 메세지         |
 
-4. SDK 가 비활성화 된 경우
+4. SDK 가 아직 초기화 되지 않았거나 정책 정보를 수신하지 못한 경우
+
+- 대처법
+  - 앱 재실행 바랍니다.
+  - 진행하신 SDK 초기화 과정과 문제발생 재현경로를 함께 문의 바랍니다.
+
+| key      | value                                                 | type   | remark              |
+| -------- | ----------------------------------------------------- | ------ | ------------------- |
+| taskHash | 0001::0405                                            | String | SDK debug를 위한 값 |
+| code     | 1028                                                  | int    | 결과코드            |
+| result   | fail                                                  | String | 결과 성공 여부      |
+| message  | Not receive policy for SDK. It will send after init.. | String | 결과 메세지         |
+
+5. SDK 가 비활성화 된 경우 (1)
 
 - 대처법
   - 정책 정보를 얻는 과정에서 SDK 비활성화가 확인된 경우
@@ -217,7 +230,22 @@ static configure(value: AceConfiguration): Promise<ACEResponseToCaller>;
 | result   | fail                          | String | 결과 성공 여부      |
 | message  | Not found policy information. | String | 결과 메세지         |
 
-5. ACE COUNTER 서버와 통신시 네트워크 오류
+6. SDK 가 비활성화 된 경우 (2)
+
+- 대처법
+  - 정책 정보를 얻는 과정에서 SDK 비활성화가 확인된 경우
+  - 아직 초기화를 안했거나, 초기화 중일 경우 비활성화 결과를 확인 할 수 있습니다.
+    - 초기화 중인 경우 초기화가 정상적으로 완료된 경우 API 사용 순서에 따라 실행되며, 추가로 결과를 회신해주지 않습니다.
+  - 반복적으로 실패하는 경우 앱 재실행 바랍니다.
+
+| key      | value                                               | type   | remark              |
+| -------- | --------------------------------------------------- | ------ | ------------------- |
+| taskHash | 1000::0406                                          | String | SDK debug를 위한 값 |
+| code     | 1030                                                | int    | 결과코드            |
+| result   | fail                                                | String | 결과 성공 여부      |
+| message  | Disabled by policy of SDK. It will send after init. | String | 결과 메세지         |
+
+7. ACE COUNTER 서버와 통신시 네트워크 오류
 
 - 대처법
   - 초기화 과정에 인터넷이 안되는 경우 SDK는 비활성화 됩니다.
