@@ -47,7 +47,7 @@ const Cart: FC = () => {
       })
       .catch((err) => {
         if (err) {
-          console.log('err: ' + JSON.stringify(err))
+          console.log('error: ' + (err as Error).message)
         }
       })
   }, [])
