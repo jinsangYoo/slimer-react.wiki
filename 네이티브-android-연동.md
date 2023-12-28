@@ -8,7 +8,7 @@
 
 # 네이티브 Webview 연동 설정
 
-- 안드로이드에서는 다음 기술을 이용해서 react SDK 자바스크립트 코드와 연동합니다.
+- Android 에서는 다음 기술을 이용해서 react SDK 자바스크립트 코드와 연동합니다.
   - [addJavascriptInterface()](https://developer.android.com/guide/webapps/webview?hl=ko#BindingJavaScript)
   - [Window.postMessage()](https://developer.mozilla.org/ko/docs/Web/API/Window/postMessage)
 - WebView를 통해 react SDK와 소통하기 위해서 아래 `상수`를 사용합니다.
@@ -17,94 +17,35 @@
 
 ### 연동 순서
 
-1. [네이티브 android SDK](https://github.com/nhn/acecounter.sdk.android/wiki/SDK-%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C) 가 설치되어 있어야만 합니다.
-2. WebView 생성시 `WKUserContentController` 객체에 react SDK와 소통을 위한 `ace_message_handler` 스크립트 메세지 핸들러를 추가합니다.
-3. **스크립트 메세지 핸들러** 처리를 위한 `userContentController:didReceiveScriptMessage:` 딜리게이트 메서드를 구현합니다.
+1. [네이티브 Android SDK](https://github.com/nhn/acecounter.sdk.android/wiki/SDK-%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C) 가 설치되어 있어야만 합니다.
+2. WebView 생성시 `AceWebViewInterface` 인스턴스를 결합합니다.
+3. 결합된 `AceWebViewInterface` 인스턴스는 자바스크립트가 클래스 액세스를 위해 호출할 수 있는 인터페이스 이름에 전달됩니다.
 
-- `WKScriptMessageHandler` 프로토콜이 추가되어 있는지 확인바랍니다.
+- `webView.addJavascriptInterface(new AceWebViewInterface(), ACEPublicStaticConfig.INTERFACE_ACSDK_NAME);` 와 같이 결합합니다.
+- `webView` 에서 실행되는 자바스크립트에 `AceWebViewInterface` 클래스를 결합하고 인터페이스에 `ACEPublicStaticConfig.INTERFACE_ACSDK_NAME` 상수로 이름을 지정합니다.
+  - ACEPublicStaticConfig.INTERFACE_ACSDK_NAME: `ace_and_interface`
 
-4. react SDK 는 네이티브 앱과 연동 준비가 됐을때 `ACS.loaded` 메세지를 받습니다.
-5. `userContentController:didReceiveScriptMessage:` 딜리게이트 메서드에서 `ACS.loaded`가 message.body 로 전달됐을때 처리를 위한 코드를 추가합니다.
+4. 이제 react SDK가 포함된 웹 애플리케이션은 `AceWebViewInterface` 클래스에 액세스할 수 있습니다.
 
-- 아래 예제에서는 `runScriptForReact` 를 사용했습니다.
+```java
+// in HybridActivity.java
+public class HybridActivity extends AppCompatActivity {
+  @Override
+  protected void onCreate(@Nullable Bundle savedInstanceState) {
+      super.onCreate(savedInstanceState);
+      setContentView(R.layout.activity_hybrid);
 
-6. 5번을 통해 react SDK가 준비됐음을 알수 있습니다.
-7. 네이티브 SDK로부터 연동에 필요한 정보를 얻어 react SDK 에 전달합니다.
+      WebView webView = findViewById(R.id.webView);
+      webView.getSettings().setJavaScriptEnabled(true);
 
-- 아래 예제의 `_javaScript` 문자열 변수를 참고하세요.
-  - `@"window.postMessage({type: 'ACS.injectToReact', payload: {key: '%@', device: '%@', ts: '%@', eventName: '%@'}}, window.location.origin.toString());"`
-    - [[ACSDK getKey]](https://github.com/nhn/acecounter.sdk.android/wiki/%EC%9B%B9%EC%95%B1-%EA%B4%80%EB%A0%A8#-nsstring--_nonnullgetkey): (필수)
-    - [[ACSDK getDevice]](https://github.com/nhn/acecounter.sdk.android/wiki/%EC%9B%B9%EC%95%B1-%EA%B4%80%EB%A0%A8#-nsstring--_nonnullgetdevice): (필수)
-    - [[ACSDK getTS]](https://github.com/nhn/acecounter.sdk.android/wiki/%EC%9B%B9%EC%95%B1-%EA%B4%80%EB%A0%A8#-nsstring--_nonnullgetts): (필수)
-    - eventName: (선택), 연동 후 페이지뷰 전송을 원하실 경우 분석시스템에서 확인할 title, 없을 경우 연동 후 페이지뷰를 전송하지 않습니다.
+      webView.addJavascriptInterface(new AceWebViewInterface(),
+                                      ACEPublicStaticConfig.INTERFACE_ACSDK_NAME);
 
-```objc
-// in WKWebViewController.m
-
-#import <WebKit/WebKit.h>
-#import <ACE/ACSDK.h>
-
-NSString * __strong ScriptMessageHandlerNameForReactSDK = @"ace_message_handler";
-NSString * __strong ScriptMessageHandlerBodyLoadedForReactSDK = @"ACS.loaded";
-
-@interface WKWebViewController () <WKScriptMessageHandler, WKNavigationDelegate>
-@property (nonatomic, strong) WKWebView *webView;
-@end
-
-@implementation WKWebViewController
-@synthesize webView;
-
-- (void)viewDidLoad {
-  [super viewDidLoad];
-
-  NSURL *nsurl = [NSURL URLWithString:@"YOUR_WEBSITE_URL"];
-  NSURLRequest *request = [[NSURLRequest alloc] initWithURL:nsurl];
-
-  WKWebViewConfiguration *configuration = [[WKWebViewConfiguration alloc] init];
-  WKUserContentController *contentController = [[WKUserContentController alloc] init];
-  if ([contentController respondsToSelector:@selector(addScriptMessageHandler:name:)]) {
-    [contentController addScriptMessageHandler:self name:ScriptMessageHandlerNameForReactSDK];
-  }
-  [configuration setUserContentController:contentController];
-
-  webView = [[WKWebView alloc] initWithFrame:CGRectMake(0, 0,
-                                                        self.view.frame.size.width,
-                                                        self.view.frame.size.height)
-                               configuration:configuration];
-  [webView setUIDelegate:self];
-  [webView setNavigationDelegate:self];
-  [webView loadRequest:request];
-  [self.view addSubview:webView];
-}
-
-- (void)userContentController:(WKUserContentController *)userContentController
-      didReceiveScriptMessage:(WKScriptMessage *)message {
-  if ([message.name caseInsensitiveCompare:ScriptMessageHandlerNameForReactSDK] == NSOrderedSame) {
-    if ([message.body caseInsensitiveCompare:ScriptMessageHandlerBodyLoadedForReactSDK] == NSOrderedSame) {
-      [self runScriptForReact];
-    }
+      webView.setWebViewClient(new WebViewClient());
+      webView.setWebChromeClient(new WebChromeClient());
+      webView.loadUrl("YOUR_WEBSITE_URL");
   }
 }
-
-- (void)runScriptForReact {
-  if (webView != nil) {
-    NSString * _Nonnull _javaScript = [NSString stringWithFormat:@"window.postMessage({type: 'ACS.injectToReact', payload: {key: '%@', device: '%@', ts: '%@', eventName: '%@'}}, window.location.origin.toString());", [ACSDK getKey], [ACSDK getDevice], [ACSDK getTS], @"네이티브 연동, Use window.postMessage injectToReact"];
-    [webView evaluateJavaScript:_javaScript completionHandler:^(_Nullable id result, NSError * _Nullable error) {
-      if (error == nil) {
-        if (result != nil) {
-          NSLog(@"result: %@", result);
-        }
-      } else {
-        NSLog(@"evaluateJavaScript error : %@", error.localizedDescription);
-      }
-    }];
-  }
-  else {
-    NSLog(@"webView is nil");
-  }
-}
-
-@end
 ```
 
 ## 중요
@@ -116,8 +57,8 @@ NSString * __strong ScriptMessageHandlerBodyLoadedForReactSDK = @"ACS.loaded";
   - **에이스카운터 통계 화면 > 서비스관리(오른쪽 상단) > 서비스정보수정** 에 도메인주소를 애플리케이션 ID에 추가
   - http, https 를 뺀 도메인 주소만 입력합니다.
     - 예시
-      - `com.acecounter.aceappplus`
+      - `com.acecounter.android.acetmtest`
       - `vklog.loginside.co.kr`
   - 도메인 주소가 여러개인경우 공백 없이 `,`로 구분해 추가합니다.
     - 예시
-      - `com.acecounter.aceappplus,www.acecounter.com,vklog.loginside.co.kr`
+      - `com.acecounter.android.acetmtest,www.acecounter.com,vklog.loginside.co.kr`
