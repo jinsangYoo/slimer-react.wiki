@@ -13,9 +13,36 @@
 - iOS 에서는 다음 2가지 기술을 이용해서 react SDK 자바스크립트 코드와 연동합니다.
   - [WKUserContentController](https://developer.apple.com/documentation/webkit/wkusercontentcontroller?language=objc)
   - [Window.postMessage()](https://developer.mozilla.org/ko/docs/Web/API/Window/postMessage)
+- WebView를 통해 react SDK와 소통하기 위해서 2가지 `상수`를 사용합니다.
+
+  - `ace_message_handler`: react SDK 내부에서 `window.webkit.messageHandlers.ace_message_handler`와 같이 사용합니다.
+  - `ACS.loaded`: react SDK 초기화 완료 후 `ace_message_handler.postMessage('ACS.loaded')`와 같이 사용합니다.
+
+### 연동 순서
+
+1. WebView 생성시 `WKUserContentController` 객체에 react SDK와 소통을 위한 `ace_message_handler` 스크립트 메세지 핸들러명을 추가합니다.
+2. **스크립트 메세지 핸들러** 처리를 위한 `userContentController:didReceiveScriptMessage:` 딜리게이트 메서드를 구현합니다.
+
+- `WKScriptMessageHandler` 프로토콜이 추가되어 있는지 확인바랍니다.
+
+3. react SDK 는 네이티브 앱과 연동 준비가 됐을때 `ACS.loaded` 메세지를 받습니다.
+4. `userContentController:didReceiveScriptMessage:` 딜리게이트 메서드에서 `ACS.loaded`가 message.body 로 전달됐을때 처리를 위한 메서드를 호출합니다.
+
+- 아래 예제에서는 `runScriptForReact` 를 사용했습니다.
+
+5. 4번을 통해 react SDK가 준비됐음을 알수 있습니다.
+6. 네이티브 SDK로부터 연동에 필요한 정보를 얻어 react SDK 에 전달합니다.
+
+- 아래 예제의 `_javaScript` 문자열 변수를 참고하세요.
+  - `[NSString stringWithFormat:@"window.postMessage({type: 'ACS.injectToReact', payload: {key: '%@', device: '%@', ts: '%@', eventName: '%@'}}, window.location.origin.toString());"];`
+    - [[ACSDK getKey]](https://github.com/nhn/acecounter.sdk.ios/wiki/%EC%9B%B9%EC%95%B1-%EA%B4%80%EB%A0%A8#-nsstring--_nonnullgetkey): (필수)
+    - [[ACSDK getDevice]](https://github.com/nhn/acecounter.sdk.ios/wiki/%EC%9B%B9%EC%95%B1-%EA%B4%80%EB%A0%A8#-nsstring--_nonnullgetdevice): (필수)
+    - [[ACSDK getTS]](https://github.com/nhn/acecounter.sdk.ios/wiki/%EC%9B%B9%EC%95%B1-%EA%B4%80%EB%A0%A8#-nsstring--_nonnullgetts): (필수)
+    - eventName: (선택) 연동 후 페이지뷰 전송을 원하실 경우 분석시스템에서 확인할 title, 없을 경우 연동 후 페이지뷰를 전송하지 않습니다.
 
 ```objc
 // in WKWebViewController.m
+
 #import <WebKit/WebKit.h>
 #import <ACE/ACSDK.h>
 
