@@ -1,10 +1,10 @@
 # 구성
 
-- [네이티브 SDK 연동](./웹앱-관련#네이티브-sdk-연동)
-- [API 가이드](./웹앱-관련#api-가이드)
-  - [getKey()](./웹앱-관련#getKey)
-  - [getDevice()](./웹앱-관련#getDevice)
-  - [getTS()](./웹앱-관련#getTS)
+- [네이티브 SDK 연동](./네이티브앱-연동-관련#네이티브-sdk-연동)
+- [API 가이드](./네이티브앱-연동-관련#api-가이드)
+  - [getKey()](./네이티브앱-연동-관련#getKey)
+  - [getDevice()](./네이티브앱-연동-관련#getDevice)
+  - [getTS()](./네이티브앱-연동-관련#getTS)
 
 ---
 
@@ -19,10 +19,10 @@
   - [초기화](./API-초기화#sdk-초기화-하기)하는 위치가 최상단 window 인 경우
   - 네이티브 웹뷰 핸들러가 존재하는 경우
     - iOS: `window.webkit.messageHandlers.ace_message_handler`
-    - Android: `window.ace_and_interface`
+    - Android: `window.ace_and_interface`, [(관련 가이드)](https://github.com/nhn/acecounter.sdk.android/wiki/%EC%9B%B9%EC%95%B1-%EA%B4%80%EB%A0%A8#%EC%98%88%EC%A0%9C%EC%BD%94%EB%93%9C)
 - 네이티브 앱에서 Webview를 이용해 react SDK와 연동하기 위해서는 추가로 네이티브 설정이 필요합니다.
-  - [iOS](./API-초기화#웹앱-ios-연동)
-  - [Android](https://github.com/nhn/acecounter.sdk.android/wiki/%EC%9B%B9%EC%95%B1-%EA%B4%80%EB%A0%A8#%EC%98%88%EC%A0%9C%EC%BD%94%EB%93%9C)
+  - [iOS](./네이티브앱-ios-연동)
+  - [Android](./네이티브앱-android-연동)
 - [ACE WEB SDK](https://github.com/nhn/acecounter.sdk.web/wiki/하이브리드-연동-스크립트-설치#1-공통-함수) 초기화에 필요한 몇가지 정보들은 SDK가 제공하는 API를 사용해 얻을 수 있습니다.
 - 다음은 네이티브 코드에서 필요한 정보를 SDK로 얻어 [ACE WEB SDK](https://github.com/nhn/acecounter.sdk.web/wiki/하이브리드-연동-스크립트-설치#1-공통-함수) 를 초기화하는 예제입니다.
 
