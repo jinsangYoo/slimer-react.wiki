@@ -1,10 +1,8 @@
 # 구성
 
-- [네이티브 SDK 연동](./네이티브-앱-연동-관련#네이티브-sdk-연동)
-- [API 가이드](./네이티브-앱-연동-관련#api-가이드)
-  - [getKey()](./네이티브-앱-연동-관련#getKey)
-  - [getDevice()](./네이티브-앱-연동-관련#getDevice)
-  - [getTS()](./네이티브-앱-연동-관련#getTS)
+- [네이티브 Webview 연동 설정](./네이티브-ios-연동#네이티브-webview-연동-설정)
+- [연동 순서](./네이티브-ios-연동#연동-순서)
+- [중요](./네이티브-ios-연동#중요)
 
 ---
 
@@ -20,18 +18,19 @@
 
 ### 연동 순서
 
-1. WebView 생성시 `WKUserContentController` 객체에 react SDK와 소통을 위한 `ace_message_handler` 스크립트 메세지 핸들러명을 추가합니다.
-2. **스크립트 메세지 핸들러** 처리를 위한 `userContentController:didReceiveScriptMessage:` 딜리게이트 메서드를 구현합니다.
+1. [네이티브 iOS SDK](https://github.com/nhn/acecounter.sdk.ios/wiki/SDK-%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C) 가 설치되어 있어야만 합니다.
+2. WebView 생성시 `WKUserContentController` 객체에 react SDK와 소통을 위한 `ace_message_handler` 스크립트 메세지 핸들러명을 추가합니다.
+3. **스크립트 메세지 핸들러** 처리를 위한 `userContentController:didReceiveScriptMessage:` 딜리게이트 메서드를 구현합니다.
 
 - `WKScriptMessageHandler` 프로토콜이 추가되어 있는지 확인바랍니다.
 
-3. react SDK 는 네이티브 앱과 연동 준비가 됐을때 `ACS.loaded` 메세지를 받습니다.
-4. `userContentController:didReceiveScriptMessage:` 딜리게이트 메서드에서 `ACS.loaded`가 message.body 로 전달됐을때 처리를 위한 메서드를 호출합니다.
+4. react SDK 는 네이티브 앱과 연동 준비가 됐을때 `ACS.loaded` 메세지를 받습니다.
+5. `userContentController:didReceiveScriptMessage:` 딜리게이트 메서드에서 `ACS.loaded`가 message.body 로 전달됐을때 처리를 위한 메서드를 호출합니다.
 
 - 아래 예제에서는 `runScriptForReact` 를 사용했습니다.
 
-5. 4번을 통해 react SDK가 준비됐음을 알수 있습니다.
-6. 네이티브 SDK로부터 연동에 필요한 정보를 얻어 react SDK 에 전달합니다.
+6. 4번을 통해 react SDK가 준비됐음을 알수 있습니다.
+7. 네이티브 SDK로부터 연동에 필요한 정보를 얻어 react SDK 에 전달합니다.
 
 - 아래 예제의 `_javaScript` 문자열 변수를 참고하세요.
   - `@"window.postMessage({type: 'ACS.injectToReact', payload: {key: '%@', device: '%@', ts: '%@', eventName: '%@'}}, window.location.origin.toString());"`
@@ -111,52 +110,14 @@ NSString * __strong ScriptMessageHandlerBodyLoadedForReactSDK = @"ACS.loaded";
 
 ## 중요
 
-- **광고 식별자 또는 앱 추적이 비활성화/제한 되더라도 로그 수집에 영향은 없습니다.**
-  - 사용자 거부시 광고 식별자에 대해 `00000000-0000-0000-0000-000000000000` 으로 대체 됩니다.
-- 사용하시는 오픈소스 도구의 광고 추적 허용 여부 API 문서 확인바랍니다.
-  - 활성화 true/false 또는 제한 true/false 와 같이 알려줄 수도 있습니다.
-  - `_AceAPP` 의 파라미터 `isAdTrackingEnabled` 는 **광고 추적 허용 true/false** 입니다.
-- 웹뷰에서 사용하는 `도메인 주소`를 `서비스 정보수정으로 추가하셔야합니다.`
-  - 에이스카운터 통계 화면 > 서비스관리(오른쪽 상단) > 서비스정보수정 > 웹뷰에서 접속할 도메인주소를 애플리케이션 ID에 추가
+- 위 예제는 react SDK 와 연동에 필요한 최소한의 코드만 작성했습니다.
+- 연동실패시 WebView 안의 세션은 네이티브 SDK로부터 이어지지 못하고 새로운 세션으로 전송합니다.
+- WebView 에서 사용하는 `도메인 주소`를 `서비스 정보수정으로 추가하셔야합니다.`
+  - **에이스카운터 통계 화면 > 서비스관리(오른쪽 상단) > 서비스정보수정** 에 도메인주소를 애플리케이션 ID에 추가
   - http, https 를 뺀 도메인 주소만 입력합니다.
     - 예시
-      - `www.acecounter.com`
+      - `com.acecounter.aceappplus`
       - `vklog.loginside.co.kr`
   - 도메인 주소가 여러개인경우 공백 없이 `,`로 구분해 추가합니다.
     - 예시
-      - `www.acecounter.com,vklog.loginside.co.kr`
-  - 에이스카운터 WEB SDK 가 해당 웹사이트에 설치가 되어 있어야만 합니다.
-
----
-
-# API 가이드
-
-## getKey
-
-- SDK 초기화시 사용자가 입력한 GCODE
-
-### 메서드
-
-```js
-public static getKey(): string;
-```
-
-## getDevice
-
-- 단말기 명
-
-### 메서드
-
-```js
-public static getDevice(): string;
-```
-
-## getTS
-
-- SDK 내부 설정값
-
-### 메서드
-
-```js
-public static getTS(): string;
-```
+      - `com.acecounter.aceappplus,vklog.loginside.co.kr`
