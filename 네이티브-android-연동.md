@@ -8,13 +8,12 @@
 
 # 네이티브 Webview 연동 설정
 
-- android 에서는 다음 2가지 기술을 이용해서 react SDK 자바스크립트 코드와 연동합니다.
-  - [WKUserContentController](https://developer.apple.com/documentation/webkit/wkusercontentcontroller?language=objc)
+- 안드로이드에서는 다음 기술을 이용해서 react SDK 자바스크립트 코드와 연동합니다.
+  - [addJavascriptInterface](https://developer.android.com/guide/webapps/webview?hl=ko#BindingJavaScript)
   - [Window.postMessage()](https://developer.mozilla.org/ko/docs/Web/API/Window/postMessage)
-- WebView를 통해 react SDK와 소통하기 위해서 2가지 `상수`를 사용합니다.
+- WebView를 통해 react SDK와 소통하기 위해서 아래 `상수`를 사용합니다.
 
-  - `ace_message_handler`: react SDK 내부에서 `window.webkit.messageHandlers.ace_message_handler`와 같이 사용합니다.
-  - `ACS.loaded`: react SDK 초기화 완료 후 `ace_message_handler.postMessage('ACS.loaded')`와 같이 사용합니다.
+  - `ace_and_interface`: react SDK 내부에서 `window.ace_and_interface.getKey()`와 같이 사용합니다.
 
 ### 연동 순서
 
