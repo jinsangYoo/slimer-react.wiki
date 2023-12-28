@@ -29,7 +29,7 @@
 
 - 아래 예제에서는 `runScriptForReact` 를 사용했습니다.
 
-6. 4번을 통해 react SDK가 준비됐음을 알수 있습니다.
+6. 5번을 통해 react SDK가 준비됐음을 알수 있습니다.
 7. 네이티브 SDK로부터 연동에 필요한 정보를 얻어 react SDK 에 전달합니다.
 
 - 아래 예제의 `_javaScript` 문자열 변수를 참고하세요.
