@@ -6,6 +6,8 @@
   - [SDK 상태 관련](./sdk-상태-관련)
   - [페이지 뷰 관련](./페이지-뷰-관련)
   - [웹앱 관련](./웹앱-관련)
+    - [iOS](./API-초기화#웹앱-ios-연동)
+    - [Android](https://github.com/nhn/acecounter.sdk.android/wiki/%EC%9B%B9%EC%95%B1-%EA%B4%80%EB%A0%A8#%EC%98%88%EC%A0%9C%EC%BD%94%EB%93%9C)
   - [로그인 관련](./로그인-관련)
   - [푸시 관련](./푸시-관련)
   - [커머스 관련](./커머스-관련)
