@@ -8,23 +8,79 @@
 
 ---
 
-# 네이티브 SDK 연동
+# 네이티브 Webview 연동 설정
 
-- 네이티브 모바일 앱에 설치된 `네이티브 ACE COUNTER SDK` 와 하나의 세션으로 트래킹 방법을 설명합니다.
-  - [iOS 네이티브 SDK 설치 가이드](https://github.com/nhn/acecounter.sdk.ios/wiki/SDK-%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C)
-  - [Android 네이티브 SDK 설치 가이드](https://github.com/nhn/acecounter.sdk.android/wiki/SDK-%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C)
-- ACE COUNTER 분석 시스템은 `네이티브 SDK -> (트래킹 코드) -> react SDK`로 트래킹 코드를 연결해 하나의 세션으로 판단합니다.
-  - 연동에 필요한 네이티브 환경이 되어 있지 않거나, 트래킹 코드를 react SDK가 전달받지 못할 경우 새로운 세션으로 데이터 전송을 유지합니다.
-- react SDK [초기화](./API-초기화#sdk-초기화-하기) 후 다음 조건이 만족할때 네이티브 SDK와 연동을 시도합니다.
-  - [초기화](./API-초기화#sdk-초기화-하기)하는 위치가 최상단 window 인 경우
-  - 네이티브 웹뷰 핸들러가 존재하는 경우
-    - iOS: `window.webkit.messageHandlers.ace_message_handler`
-    - Android: `window.ace_and_interface`
-- 네이티브 앱에서 Webview를 이용해 react SDK와 연동하기 위해서는 추가로 네이티브 설정이 필요합니다.
-  - 연동에 필요한 정보들은 SDK가 제공하는 API를 사용해 얻을 수 있습니다.
-  - 네이티브 플랫폼별 상세 연동 가이드
-    - [iOS](./네이티브-ios-연동)
-    - [Android](./네이티브-android-연동)
+- iOS 에서는 다음 2가지 기술을 이용해서 react SDK 자바스크립트 코드와 연동합니다.
+  - [WKUserContentController](https://developer.apple.com/documentation/webkit/wkusercontentcontroller?language=objc)
+  - [Window.postMessage()](https://developer.mozilla.org/ko/docs/Web/API/Window/postMessage)
+
+```objc
+// in WKWebViewController.m
+#import <WebKit/WebKit.h>
+#import <ACE/ACSDK.h>
+
+NSString * __strong ScriptMessageHandlerNameForReactSDK = @"ace_message_handler";
+NSString * __strong ScriptMessageHandlerBodyLoadedForReactSDK = @"ACS.loaded";
+
+@interface WKWebViewController () <WKScriptMessageHandler, WKNavigationDelegate>
+@property (nonatomic, strong) WKWebView *webView;
+@end
+
+@implementation WKWebViewController
+@synthesize webView;
+
+- (void)viewDidLoad {
+  [super viewDidLoad];
+
+  NSURL *nsurl = [NSURL URLWithString:@"YOUR_WEBSITE_URL"];
+  NSURLRequest *request = [[NSURLRequest alloc] initWithURL:nsurl];
+
+  WKWebViewConfiguration *configuration = [[WKWebViewConfiguration alloc] init];
+  WKUserContentController *contentController = [[WKUserContentController alloc] init];
+  if ([contentController respondsToSelector:@selector(addScriptMessageHandler:name:)]) {
+    [contentController addScriptMessageHandler:self name:ScriptMessageHandlerNameForReactSDK];
+  }
+  [configuration setUserContentController:contentController];
+
+  webView = [[WKWebView alloc] initWithFrame:CGRectMake(0, 0,
+                                                        self.view.frame.size.width,
+                                                        self.view.frame.size.height)
+                               configuration:configuration];
+  [webView setUIDelegate:self];
+  [webView setNavigationDelegate:self];
+  [webView loadRequest:request];
+  [self.view addSubview:webView];
+}
+
+- (void)userContentController:(WKUserContentController *)userContentController
+      didReceiveScriptMessage:(WKScriptMessage *)message {
+  if ([message.name caseInsensitiveCompare:ScriptMessageHandlerNameForReactSDK] == NSOrderedSame) {
+    if ([message.body caseInsensitiveCompare:ScriptMessageHandlerBodyLoadedForReactSDK] == NSOrderedSame) {
+      [self runScriptForReact];
+    }
+  }
+}
+
+- (void)runScriptForReact {
+  if (webView != nil) {
+    NSString * _Nonnull _javaScript = [NSString stringWithFormat:@"window.postMessage({type: 'ACS.injectToReact', payload: {key: '%@', device: '%@', ts: '%@', eventName: '%@'}}, window.location.origin.toString());", [ACSDK getKey], [ACSDK getDevice], [ACSDK getTS], @"네이티브 연동, Use window.postMessage injectToReact"];
+    [webView evaluateJavaScript:_javaScript completionHandler:^(_Nullable id result, NSError * _Nullable error) {
+      if (error == nil) {
+        if (result != nil) {
+          NSLog(@"result: %@", result);
+        }
+      } else {
+        NSLog(@"evaluateJavaScript error : %@", error.localizedDescription);
+      }
+    }];
+  }
+  else {
+    NSLog(@"webView is nil");
+  }
+}
+
+@end
+```
 
 ## 중요
 
