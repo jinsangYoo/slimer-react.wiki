@@ -19,13 +19,13 @@
 ### 연동 순서
 
 1. [네이티브 iOS SDK](https://github.com/nhn/acecounter.sdk.ios/wiki/SDK-%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C) 가 설치되어 있어야만 합니다.
-2. WebView 생성시 `WKUserContentController` 객체에 react SDK와 소통을 위한 `ace_message_handler` 스크립트 메세지 핸들러명을 추가합니다.
+2. WebView 생성시 `WKUserContentController` 객체에 react SDK와 소통을 위한 `ace_message_handler` 스크립트 메세지 핸들러를 추가합니다.
 3. **스크립트 메세지 핸들러** 처리를 위한 `userContentController:didReceiveScriptMessage:` 딜리게이트 메서드를 구현합니다.
 
 - `WKScriptMessageHandler` 프로토콜이 추가되어 있는지 확인바랍니다.
 
 4. react SDK 는 네이티브 앱과 연동 준비가 됐을때 `ACS.loaded` 메세지를 받습니다.
-5. `userContentController:didReceiveScriptMessage:` 딜리게이트 메서드에서 `ACS.loaded`가 message.body 로 전달됐을때 처리를 위한 메서드를 호출합니다.
+5. `userContentController:didReceiveScriptMessage:` 딜리게이트 메서드에서 `ACS.loaded`가 message.body 로 전달됐을때 처리를 위한 코드를 추가합니다.
 
 - 아래 예제에서는 `runScriptForReact` 를 사용했습니다.
 
