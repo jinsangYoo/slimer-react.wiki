@@ -29,6 +29,9 @@
 
 ```java
 // in HybridActivity.java
+import com.acecounter.ace.common.config.ACEPublicStaticConfig;
+import com.acecounter.ace.webview.AceWebViewInterface;
+
 public class HybridActivity extends AppCompatActivity {
   @Override
   protected void onCreate(@Nullable Bundle savedInstanceState) {
