@@ -120,4 +120,4 @@ NSString * __strong ScriptMessageHandlerBodyLoadedForReactSDK = @"ACS.loaded";
       - `vklog.loginside.co.kr`
   - 도메인 주소가 여러개인경우 공백 없이 `,`로 구분해 추가합니다.
     - 예시
-      - `com.acecounter.aceappplus,vklog.loginside.co.kr`
+      - `com.acecounter.aceappplus,www.acecounter.com,vklog.loginside.co.kr`
