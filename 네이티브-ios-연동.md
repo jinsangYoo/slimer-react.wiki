@@ -34,11 +34,11 @@
 6. 네이티브 SDK로부터 연동에 필요한 정보를 얻어 react SDK 에 전달합니다.
 
 - 아래 예제의 `_javaScript` 문자열 변수를 참고하세요.
-  - `[NSString stringWithFormat:@"window.postMessage({type: 'ACS.injectToReact', payload: {key: '%@', device: '%@', ts: '%@', eventName: '%@'}}, window.location.origin.toString());"];`
+  - `@"window.postMessage({type: 'ACS.injectToReact', payload: {key: '%@', device: '%@', ts: '%@', eventName: '%@'}}, window.location.origin.toString());"`
     - [[ACSDK getKey]](https://github.com/nhn/acecounter.sdk.ios/wiki/%EC%9B%B9%EC%95%B1-%EA%B4%80%EB%A0%A8#-nsstring--_nonnullgetkey): (필수)
     - [[ACSDK getDevice]](https://github.com/nhn/acecounter.sdk.ios/wiki/%EC%9B%B9%EC%95%B1-%EA%B4%80%EB%A0%A8#-nsstring--_nonnullgetdevice): (필수)
     - [[ACSDK getTS]](https://github.com/nhn/acecounter.sdk.ios/wiki/%EC%9B%B9%EC%95%B1-%EA%B4%80%EB%A0%A8#-nsstring--_nonnullgetts): (필수)
-    - eventName: (선택) 연동 후 페이지뷰 전송을 원하실 경우 분석시스템에서 확인할 title, 없을 경우 연동 후 페이지뷰를 전송하지 않습니다.
+    - eventName: (선택), 연동 후 페이지뷰 전송을 원하실 경우 분석시스템에서 확인할 title, 없을 경우 연동 후 페이지뷰를 전송하지 않습니다.
 
 ```objc
 // in WKWebViewController.m
