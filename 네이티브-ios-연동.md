@@ -111,7 +111,8 @@ NSString * __strong ScriptMessageHandlerBodyLoadedForReactSDK = @"ACS.loaded";
 ## 중요
 
 - 위 예제는 react SDK 와 연동에 필요한 최소한의 코드만 작성했습니다.
-- 연동실패시 WebView 안의 세션은 네이티브 SDK로부터 이어지지 못하고, react SDK 초기화에서 사용한 `GCODE`로 새 세션이 유지됩니다.
+- 연동실패시 WebView 안의 세션은 네이티브 SDK로부터 트래킹 경로가 이어지지 않습니다.
+  - react SDK 초기화에서 사용한 `GCODE`로 새 세션이 유지됩니다.
 - WebView 에서 사용하는 `도메인 주소`를 `서비스 정보수정으로 추가하셔야합니다.`
   - **에이스카운터 통계 화면 > 서비스관리(오른쪽 상단) > 서비스정보수정** 에 도메인주소를 애플리케이션 ID에 추가
   - http, https 를 뺀 도메인 주소만 입력합니다.
