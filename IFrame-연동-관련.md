@@ -7,7 +7,7 @@
 
 # IFrame 연동
 
-- 화면을 구성하는 react 컴포넌트에 다음과 같은 이유들로 인해 `iframe tag` 를 사용하는 경우 하나의 세션으로 트래킹 방법을 설명합니다.
+- 화면을 구성하는 react 컴포넌트에서 다음과 같은 이유들로 `<iframe>` 태그를 사용하는 경우 하나의 세션으로 트래킹 방법을 설명합니다.
   - HTML 마크업 최적화([Excessive DOM](https://developer.chrome.com/docs/lighthouse/performance/dom-size?hl=ko))
   - 완전 독립된 컨텐츠
 - ACE COUNTER 분석 시스템은 `react SDK in 부모 페이지 <-> iframe <-> react SDK in iframe 페이지`로 트래킹 코드를 연결해 하나의 세션으로 판단합니다.
