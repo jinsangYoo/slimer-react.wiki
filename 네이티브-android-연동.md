@@ -57,7 +57,7 @@ public class HybridActivity extends AppCompatActivity {
 - 위 예제는 react SDK 와 연동에 필요한 최소한의 코드만 작성했습니다.
 - **네이티브 Android SDK 버전별 제약사항**
   - Android SDK `02.08.01` 이하에서는 iOS와 달리 react SDK 연동 후 페이지 뷰를 전송할 수 있는 기능이 없습니다.
-    - 차기 버전에서 지원 예정입니다.
+    - Android SDK 차기 버전에서 지원 예정입니다.
 - 연동실패시 WebView 안의 세션은 네이티브 SDK로부터 트래킹 경로가 이어지지 않습니다.
   - react SDK 초기화에서 사용한 `GCODE`로 새 세션이 유지됩니다.
 - WebView 에서 사용하는 `도메인 주소`를 `서비스 정보수정으로 추가하셔야합니다.`
