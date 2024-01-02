@@ -1,17 +1,17 @@
 # 구성
 
-- [네이티브 Webview 연동 설정](./네이티브-ios-연동#네이티브-webview-연동-설정)
+- [네이티브 WebView 연동 설정](./네이티브-ios-연동#네이티브-webview-연동-설정)
 - [연동 순서](./네이티브-ios-연동#연동-순서)
 - [중요](./네이티브-ios-연동#중요)
 
 ---
 
-# 네이티브 Webview 연동 설정
+# 네이티브 WebView 연동 설정
 
 - iOS 에서는 다음 2가지 기술을 이용해서 react SDK 자바스크립트 코드와 연동합니다.
   - [WKUserContentController](https://developer.apple.com/documentation/webkit/wkusercontentcontroller?language=objc)
   - [Window.postMessage()](https://developer.mozilla.org/ko/docs/Web/API/Window/postMessage)
-- WebView를 통해 react SDK와 소통하기 위해서 2가지 `상수`를 사용합니다.
+- WebView 를 통해 react SDK와 소통하기 위해서 2가지 `상수`를 사용합니다.
 
   - `ace_message_handler`: react SDK 내부에서 `window.webkit.messageHandlers.ace_message_handler`와 같이 사용합니다.
   - `ACS.loaded`: react SDK 초기화 완료 후 `ace_message_handler.postMessage('ACS.loaded')`와 같이 사용합니다.
