@@ -1,7 +1,6 @@
 # 구성
 
 - [IFrame 연동](./react-portal#iframe-연동)
-- [중요](./react-portal#중요)
 
 ---
 
@@ -92,15 +91,3 @@ function MyComponent() {
 
 export default MyComponent
 ```
-
-## 중요
-
-- IFrame 에서 사용하는 `도메인 주소`가 부모 페이지와 다를 경우 `서비스 정보수정으로 추가하셔야합니다.`
-  - **에이스카운터 통계 화면 > 서비스관리(오른쪽 상단) > 서비스정보수정** 에 도메인주소를 애플리케이션 ID에 추가
-  - http, https 를 뺀 도메인 주소만 입력합니다.
-    - 예시
-      - `com.acecounter.aceappplus`
-      - `vklog.loginside.co.kr`
-  - 도메인 주소가 여러개인경우 공백 없이 `,`로 구분해 추가합니다.
-    - 예시
-      - `com.acecounter.aceappplus,www.acecounter.com,vklog.loginside.co.kr`
