@@ -15,7 +15,6 @@
 ```js
 // App.js
 
-import './App.css'
 import CustomIframe from './CustomIframe'
 import MyComponent from './MyComponent'
 function App() {
