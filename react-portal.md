@@ -9,7 +9,7 @@
 - react 플랫폼에서 iframe 구현 방법인 portal을 이용하는 경우 연동하는 방법을 설명합니다.
   - `ReactDOM.createPortal(child, container)`
 - 아래 예시는 `<iframe>` 태그를 랩핑하는 `CustomIframe.js`와 포함되는 `MyComponent.js` 입니다.
-- `<iframe>` 태그 내부에서 별도 초기화 과정이 필요하지 않습니다.
+- [외부 컨텐츠 삽입](./외부-컨텐츠-삽입)과 달리 `<iframe>` 태그 내부에서 별도 초기화 과정이 필요하지 않습니다.
   - 아래 예시 와 같이 react SDK API를 `MyComponent.js` 내부에서 사용할 수 있습니다.
 
 ```js
