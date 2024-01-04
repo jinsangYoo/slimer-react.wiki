@@ -7,26 +7,90 @@
 
 # IFrame 연동
 
-- 화면을 구성하는 react 컴포넌트에 다음과 같은 이유들로 인해 iframe tag 를 사용하는 경우 `react SDK` 와 하나의 세션으로 트래킹 방법을 설명합니다.
-  - HTML 마크업 최적화([Excessive DOM](https://developer.chrome.com/docs/lighthouse/performance/dom-size?hl=ko))
-  - 완전 독립된 컨텐츠
-- ACE COUNTER 분석 시스템은 `react SDK in 부모 page <-> iframe <-> react SDK in iframe page`로 트래킹 코드를 연결해 하나의 세션으로 판단합니다.
-  - 부모 페이지에서 연동에 필요한 준비가 되어 있지 않거나, iframe 내부의 react SDK가 트래킹 코드를 전달받지 못할 경우 새로운 세션으로 데이터 전송을 유지합니다.
-- react 환경에서 IFrame 사용방법 2가지에 대해 설명합니다.
-  - [외부 컨텐츠 삽입](./외부-컨텐츠-삽입)
-  - React portal
+- react 플랫폼에서 iframe 를 구현하는 방법중 하나인 portal 방식에 대해서 설명합니다.
+  - `ReactDOM.createPortal(child, container)`
+- 아래 예시는 `<iframe>` 태그를 랩핑하는 `CustomIframe.js`와 포함되는 `MyComponent.js` 입니다.
+- `<iframe>` 태그 내부에서 별도 초기화 과정이 필요하지 않습니다.
+  - 아래 예시 와 같이 react SDK API를 `MyComponent.js` 내부에서 사용할 수 있습니다.
 
-```typescript
+```js
+// App.js
+
+import './App.css'
+import CustomIframe from './CustomIframe'
+import MyComponent from './MyComponent'
 function App() {
   return (
-    <div className='App'>
-      <h3>Iframes in React</h3>
-      <iframe src='https://platform.twitter.com/widgets/tweet_button.html'></iframe>
-    </div>
+    <CustomIframe title='A custom made iframe'>
+      <MyComponent />
+    </CustomIframe>
   )
 }
 
 export default App
+```
+
+```js
+// CustomIframe.js
+
+import React, { useState } from 'react'
+import { createPortal } from 'react-dom'
+
+const CustomIframe = ({ children, ...props }) => {
+  const [contentRef, setContentRef] = useState(null)
+
+  const mountNode = contentRef?.contentWindow?.document?.body
+
+  return (
+    <iframe {...props} ref={setContentRef}>
+      {mountNode && createPortal(children, mountNode)}
+    </iframe>
+  )
+}
+
+export default CustomIframe
+```
+
+```js
+// MyComponent.js
+
+import React, { useEffect } from 'react'
+import {
+  AceConfiguration,
+  ACParams,
+  ACS,
+  ACEResponseToCaller,
+  ACProduct,
+  ACEGender,
+  ACEMaritalStatus,
+  ACSForMessage,
+  MessageForIFrame
+} from '@jinsang/slimer-react'
+
+function MyComponent() {
+  useEffect(() => {
+    const params = ACParams.init(ACParams.TYPE.EVENT, 'in MyComponent')
+    ACS.send(params)
+      .then((response) => {
+        if (response) {
+          console.log('response: ' + JSON.stringify(response))
+        }
+        console.log(`success sdk send ${params.name}`)
+      })
+      .catch((err) => {
+        if (err) {
+          console.log('error: ' + (error as Error).message)
+        }
+      })
+  }, [])
+  return (
+    <div>
+      <p style={{ color: 'red' }}>Testing to see if my component renders!</p>
+    </div>
+  )
+}
+
+export default MyComponent
 ```
 
 ## 중요
