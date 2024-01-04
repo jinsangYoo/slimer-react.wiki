@@ -54,17 +54,7 @@ export default CustomIframe
 // MyComponent.js
 
 import React, { useEffect } from 'react'
-import {
-  AceConfiguration,
-  ACParams,
-  ACS,
-  ACEResponseToCaller,
-  ACProduct,
-  ACEGender,
-  ACEMaritalStatus,
-  ACSForMessage,
-  MessageForIFrame
-} from '@jinsang/slimer-react'
+import { ACS, ACParams } from '@jinsang/slimer-react'
 
 function MyComponent() {
   useEffect(() => {
