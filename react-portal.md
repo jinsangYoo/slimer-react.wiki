@@ -6,7 +6,7 @@
 
 # IFrame 연동
 
-- react 플랫폼에서 iframe 를 구현하는 방법중 하나인 portal 방식에 대해서 설명합니다.
+- react 플랫폼에서 iframe 구현 방법인 portal을 이용하는 경우 연동하는 방법을 설명합니다.
   - `ReactDOM.createPortal(child, container)`
 - 아래 예시는 `<iframe>` 태그를 랩핑하는 `CustomIframe.js`와 포함되는 `MyComponent.js` 입니다.
 - `<iframe>` 태그 내부에서 별도 초기화 과정이 필요하지 않습니다.
