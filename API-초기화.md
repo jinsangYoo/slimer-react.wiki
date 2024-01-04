@@ -40,7 +40,7 @@ export default function App({ Component, pageProps }: AppProps) {
       })
       .catch((err) => {
         console.log('SDK Promise 초기화::in reject!!')
-        console.log(err)
+        console.log('error: ' + (error as Error).message)
       })
   }, [])
 
