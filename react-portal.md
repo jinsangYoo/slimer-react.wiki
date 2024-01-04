@@ -1,7 +1,7 @@
 # 구성
 
 - [IFrame 연동](./react-portal#iframe-연동)
-- [중요](./네이티브-앱-연동-관련#중요)
+- [중요](./react-portal#중요)
 
 ---
 
