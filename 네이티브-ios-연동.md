@@ -29,7 +29,7 @@
 
 - 아래 예제에서는 `runScriptForReact` 를 사용했습니다.
 
-6. 5번을 통해 react SDK가 준비됐음을 알수 있습니다.
+6. 5번을 통해 `runScriptForReact` 메서드가 호출됐을때 react SDK가 준비됐음을 알수 있습니다.
 7. 네이티브 SDK로부터 연동에 필요한 정보를 얻어 react SDK 에 전달합니다.
 
 - 아래 예제의 `_javaScript` 문자열 변수를 참고하세요.
@@ -37,7 +37,9 @@
     - [[ACSDK getKey]](https://github.com/nhn/acecounter.sdk.ios/wiki/%EC%9B%B9%EC%95%B1-%EA%B4%80%EB%A0%A8#-nsstring--_nonnullgetkey): (필수)
     - [[ACSDK getDevice]](https://github.com/nhn/acecounter.sdk.ios/wiki/%EC%9B%B9%EC%95%B1-%EA%B4%80%EB%A0%A8#-nsstring--_nonnullgetdevice): (필수)
     - [[ACSDK getTS]](https://github.com/nhn/acecounter.sdk.ios/wiki/%EC%9B%B9%EC%95%B1-%EA%B4%80%EB%A0%A8#-nsstring--_nonnullgetts): (필수)
-    - eventName: (선택), 연동 후 페이지뷰 전송을 원하실 경우 분석시스템에서 확인할 title, 없을 경우 연동 후 페이지뷰를 전송하지 않습니다.
+    - eventName: (선택, iOS에서만 가능), 연동 후 페이지뷰 전송을 원하실 경우 분석시스템에서 확인할 title, 없을 경우 연동 후 페이지뷰를 전송하지 않습니다.
+
+8. 7번의 `window.postMessage(...)`를 react SDK에서 수신하기 위해 react 웹 사이트의 루트 컴포넌트에서 [ACS.handleMessage](./외부-컨텐츠-삽입#acshandlemessage)를 추가합니다.
 
 ```objc
 // in WKWebViewController.m

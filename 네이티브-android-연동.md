@@ -26,6 +26,8 @@
   - ACEPublicStaticConfig.INTERFACE_ACSDK_NAME: `ace_and_interface`
 
 4. 이제 react SDK가 포함된 웹 애플리케이션은 `AceWebViewInterface` 클래스에 액세스할 수 있습니다.
+5. react SDK 초기화시 `AceWebViewInterface` 클래스에 액세스해 `window.postMessage(...)` 로 react SDK에 전달합니다.
+6. `window.postMessage(...)`를 react SDK에서 수신하기 위해 react 웹 사이트의 루트 컴포넌트에서 [ACS.handleMessage](./외부-컨텐츠-삽입#acshandlemessage)를 추가합니다.
 
 ```java
 // in HybridActivity.java
