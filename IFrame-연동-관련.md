@@ -10,5 +10,5 @@
   - HTML 마크업 최적화([Excessive DOM](https://developer.chrome.com/docs/lighthouse/performance/dom-size?hl=ko))
   - 완전 독립된 컨텐츠
 - react 환경에서 `<iframe>` 사용방법 2가지로 나누어 연동방법을 설명합니다.
-  - [외부 컨텐츠 삽입](./외부-컨텐츠-삽입)
-  - [React portal](./react-portal)
+  - [외부 컨텐츠 삽입, <iframe src='...'></iframe>](./외부-컨텐츠-삽입)
+  - [React portal, <CustomIframe>...</CustomIframe>](./react-portal)
