@@ -124,9 +124,9 @@ static configure(value: AceConfiguration): Promise<ACEResponseToCaller>;
 
 ### 매개변수
 
-- value: AceConfiguration.init() 로 생성된 AceConfiguration 객체(필수)
-- Error: SDK 초기화 실패시, error 파라미터에 간략한 실패 정보 포함 (선택, undefined 가능)
-- ACEResponseToCaller: SDK 초기화 성공/실패시, results 파라미터에 API 사용 결과와 관련된 정보 포함 (선택, undefined 가능)
+- value: (필수), AceConfiguration.init() 로 생성된 AceConfiguration 객체
+- error: (선택, undefined 가능), SDK 초기화 실패시, error 파라미터에 간략한 실패 정보 포함
+- result: (선택, undefined 가능), SDK 초기화 성공/실패시, results 파라미터에 API 사용 결과와 관련된 정보 포함
 
 <details><summary>
 
