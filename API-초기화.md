@@ -28,18 +28,16 @@ import {
 
 ### 루트 컴포넌트에 **SDK 초기화 함수 삽입**
 
-```ts
+```js
 export default function App({ Component, pageProps }: AppProps) {
   useEffect(() => {
     const _config = AceConfiguration.init('YOUR_ACECOUNTER_GCODE')
     ACS.configure(_config)
       .then((response) => {
-        console.log('SDK Promise 초기화::in then!!')
         console.log('response: ' + JSON.stringify(response))
         console.log('ACS.getDetail(): ' + JSON.stringify(ACS.getDetail()))
       })
       .catch((err) => {
-        console.log('SDK Promise 초기화::in reject!!')
         console.log('error: ' + (error as Error).message)
       })
   }, [])
@@ -99,14 +97,11 @@ const App = () => {
       _config,
       (error?: object, innerResult?: ACEResponseToCaller) => {
         if (error) {
-          console.log('SDK CB 초기화::in error!!')
           console.log('error: ' + (error as Error).message)
         } else if (innerResult) {
-          console.log('SDK CB 초기화::in innerResult!!')
           console.log('innerResult: ' + JSON.stringify(innerResult))
           console.log('ACS.getDetail(): ' + JSON.stringify(ACS.getDetail()))
         } else {
-          console.log('SDK CB 초기화::finally!!')
           console.log('error and innerResult is undefined.')
         }
       }
