@@ -23,7 +23,7 @@ yarn add @jinsang/slimer-react
 ```json
  "dependencies": {
     ...(중략)...
-    "@jinsang/slimer-react": "^1.0.208",
+    "@jinsang/slimer-react": "^1.0.214",
     ...(중략)...
   }
 ```
