@@ -14,7 +14,7 @@
 
 - useEffect 훅을 리액트 하이드레이션 이후 브라우저에서 실행하도록 합니다.
 
-```ts
+```js
 export default function App({ Component, pageProps }: AppProps) {
   useEffect(() => {
     const _config = AceConfiguration.init('YOUR_ACECOUNTER_GCODE')
@@ -34,10 +34,10 @@ export default function App({ Component, pageProps }: AppProps) {
 }
 ```
 
-```ts
+```js
 const Cart: FC = () => {
   useEffect(() => {
-    const params = ACParams.init(ACParams.TYPE.EVENT, '제품 화면')
+    const params = ACParams.init(ACParams.TYPE.EVENT, '장바구니 화면')
     ACS.send(params)
       .then((response) => {
         if (response) {
