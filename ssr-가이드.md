@@ -20,12 +20,10 @@ export default function App({ Component, pageProps }: AppProps) {
     const _config = AceConfiguration.init('YOUR_ACECOUNTER_GCODE')
     ACS.configure(_config)
       .then((response) => {
-        console.log('SDK Promise 초기화::in then!!')
         console.log('response: ' + JSON.stringify(response))
         console.log('ACS.getDetail(): ' + JSON.stringify(ACS.getDetail()))
       })
       .catch((err) => {
-        console.log('SDK Promise 초기화::in reject!!')
         console.log(err)
       })
   }, [])
