@@ -91,12 +91,11 @@ NSString * __strong ScriptMessageHandlerBodyLoadedForReactSDK = @"ACS.loaded";
 
 - (void)runScriptForReact {
   if (webView != nil) {
-    NSString * _Nonnull _javaScript = [NSString stringWithFormat:@"window.postMessage({type: 'ACS.injectToReact', payload: {key: '%@', device: '%@', ts: '%@', eventName: '%@'}}, window.location.origin.toString());", [ACSDK getKey], [ACSDK getDevice], [ACSDK getTS], @"네이티브 연동, Use injectToReact"];
+    NSString * _Nonnull _javaScript =
+      [NSString stringWithFormat:@"window.postMessage({type: 'ACS.injectToReact', payload: {key: '%@', device: '%@', ts: '%@', eventName: '%@'}}, window.location.origin.toString());", [ACSDK getKey], [ACSDK getDevice], [ACSDK getTS], @"네이티브 연동, Use injectToReact"];
     [webView evaluateJavaScript:_javaScript completionHandler:^(_Nullable id result, NSError * _Nullable error) {
       if (error == nil) {
-        if (result != nil) {
-          NSLog(@"result: %@", result);
-        }
+        if (result != nil) NSLog(@"result: %@", result);
       } else {
         NSLog(@"evaluateJavaScript error : %@", error.localizedDescription);
       }
