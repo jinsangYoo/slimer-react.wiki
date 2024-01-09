@@ -8,7 +8,7 @@
 
 # 네이티브 WebView 연동 설정
 
-- Android 에서는 다음 기술을 이용해서 react SDK 자바스크립트 코드와 연동합니다.
+- **Android** 에서는 다음 기술을 이용해서 react SDK 자바스크립트 코드와 연동합니다.
   - [addJavascriptInterface()](https://developer.android.com/guide/webapps/webview?hl=ko#BindingJavaScript)
   - [Window.postMessage()](https://developer.mozilla.org/ko/docs/Web/API/Window/postMessage)
 - WebView 를 통해 react SDK와 소통하기 위해서 아래 `상수`를 사용합니다.

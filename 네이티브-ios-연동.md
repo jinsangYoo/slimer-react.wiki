@@ -8,7 +8,7 @@
 
 # 네이티브 WebView 연동 설정
 
-- iOS 에서는 다음 2가지 기술을 이용해서 react SDK 자바스크립트 코드와 연동합니다.
+- **iOS** 에서는 다음 2가지 기술을 이용해서 react SDK 자바스크립트 코드와 연동합니다.
   - [WKUserContentController](https://developer.apple.com/documentation/webkit/wkusercontentcontroller?language=objc)
   - [Window.postMessage()](https://developer.mozilla.org/ko/docs/Web/API/Window/postMessage)
 - WebView 를 통해 react SDK와 소통하기 위해서 2가지 `상수`를 사용합니다.
@@ -91,7 +91,7 @@ NSString * __strong ScriptMessageHandlerBodyLoadedForReactSDK = @"ACS.loaded";
 
 - (void)runScriptForReact {
   if (webView != nil) {
-    NSString * _Nonnull _javaScript = [NSString stringWithFormat:@"window.postMessage({type: 'ACS.injectToReact', payload: {key: '%@', device: '%@', ts: '%@', eventName: '%@'}}, window.location.origin.toString());", [ACSDK getKey], [ACSDK getDevice], [ACSDK getTS], @"네이티브 연동, Use window.postMessage injectToReact"];
+    NSString * _Nonnull _javaScript = [NSString stringWithFormat:@"window.postMessage({type: 'ACS.injectToReact', payload: {key: '%@', device: '%@', ts: '%@', eventName: '%@'}}, window.location.origin.toString());", [ACSDK getKey], [ACSDK getDevice], [ACSDK getTS], @"네이티브 연동, Use injectToReact"];
     [webView evaluateJavaScript:_javaScript completionHandler:^(_Nullable id result, NSError * _Nullable error) {
       if (error == nil) {
         if (result != nil) {
