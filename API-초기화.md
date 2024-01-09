@@ -74,13 +74,13 @@ init: (
 
 ### 매개변수
 
-- key: NHN DATA 에이스카운터에서 서비스 추가 후 발급받은 GCODE (필수)
-- platform: default 로 `ACONE` 입니다. (선택)
+- key: (필수), NHN DATA 에이스카운터에서 서비스 추가 후 발급받은 GCODE
+- platform: (선택), default 로 `ACONE` 입니다.
   - 에이스카운터 제품 이용을 의미합니다.
-- debug: default 로 `true` 입니다. (선택)
+- debug: (선택), default 로 `true` 입니다.
   - `true` 일 경우, SDK API 를 사용하면서 debug 목적의 NHN DATA 에이스카운터 서버로 전송하는 URL 등의 로그를 브라우져의 console 에 표시합니다.
   - `false` 일 경우, SDK API 를 사용하면서 최소한의 로그를 브라우져의 console 에 표시합니다.
-- enablePrivacyPolicy: default 로 `false` 입니다. (선택)
+- enablePrivacyPolicy: (선택), default 로 `false` 입니다.
   - `true` 일 경우, [로그인/회원가입/탈퇴](./로그인-관련) API 이용시 USER ID를 `undefined_member` 문구로 대체해 NHN DATA 에이스카운터 서버로 전송합니다.
   - `false` 일 경우, `ACParams` 객체의 `userId` 프로퍼티에 대입한 문자열을 NHN DATA 에이스카운터 서버로 전송합니다.
   - 참고: [회원 ID별 분석 신청](https://github.com/nhn/acecounter.sdk.web/wiki/%ED%9A%8C%EC%9B%90-%EB%B6%84%EC%84%9D-%ED%99%98%EA%B2%BD-%EB%B3%80%EC%88%98-%EC%84%A4%EC%B9%98#4-%ED%9A%8C%EC%9B%90-id%EB%B3%84-%EB%B6%84%EC%84%9D-%EC%8B%A0%EC%B2%AD)
